@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Особиста Kanban-дошка</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <h1>Особиста Kanban-дошка справ</h1>
+
+    <form class="task-form" id="task-form">
+        <input
+            type="text"
+            id="task-title"
+            placeholder="Введіть назву завдання"
+            maxlength="150"
+            required
+        >
+
+        <button type="submit">Додати завдання</button>
+    </form>
+
+    <main class="kanban-board">
+
+        <section class="column" data-column="todo">
+            <h2>До виконання</h2>
+            <div class="task-list" id="todo"></div>
+        </section>
+
+        <section class="column" data-column="progress">
+            <h2>У процесі</h2>
+            <div class="task-list" id="progress"></div>
+        </section>
+
+        <section class="column" data-column="done">
+            <h2>Виконано</h2>
+            <div class="task-list" id="done"></div>
+        </section>
+
+    </main>
+
+</body>
+</html>

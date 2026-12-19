@@ -1,0 +1,157 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Форма додавання завдання */
+.task-form {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.task-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    font-size: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+}
+
+.task-form input:focus {
+    border-color: #2563eb;
+}
+
+.task-form button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.task-form button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Структура Kanban-дошки */
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Колонка Kanban-дошки */
+.column {
+    min-height: 380px;
+    padding: 20px;
+    background-color: #e2e8f0;
+    border: 2px solid transparent;
+    border-radius: 12px;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.column h2 {
+    text-align: center;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Контейнер завдань */
+.task-list {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Картка завдання */
+.task-card {
+    background-color: #ffffff;
+    padding: 18px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    cursor: grab;
+    overflow-wrap: anywhere;
+
+    /* Плавне переміщення картки */
+    transition:
+        transform 0.35s ease,
+        opacity 0.25s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Анімація при наведенні */
+.task-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* Стан картки під час перенесення */
+.task-card.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+}
+
+/* Підсвічування зони перенесення */
+.column.drag-over {
+    background-color: #dbeafe;
+    border-color: #3b82f6;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.25);
+}
+
+/* Адаптація для мобільних пристроїв */
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .task-form {
+        flex-direction: column;
+    }
+}
+
+/* Врахування системних налаштувань анімації */
+@media (prefers-reduced-motion: reduce) {
+    .task-card,
+    .column,
+    .task-form button {
+        transition: none;
+    }
+
+    .task-card:hover {
+        transform: none;
+    }
+}
